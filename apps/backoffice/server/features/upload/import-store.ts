@@ -12,12 +12,14 @@ import {
 } from "../../shared/safe-file-system.ts";
 import { assertId, createId, isId } from "../../shared/identifiers.ts";
 import { compileSchema } from "../../shared/json-schema-validation.ts";
+import { DEFAULT_IMPORT_KIND, IMPORT_KINDS, type ImportKind } from "../../config/import-kinds.ts";
 
 const numbered = (index: number, extension: string) => `${index}${extension}`;
 
 interface ImportRecord {
   id: string;
   originalName: string;
+  kind?: ImportKind;
   createdAt: string;
   pageCount: number;
   byteSize: number;
@@ -31,6 +33,7 @@ const validateRecord = compileSchema<ImportRecord>({
   properties: {
     id: { type: "string" },
     originalName: { type: "string" },
+    kind: { type: "string", enum: [...IMPORT_KINDS] },
     createdAt: { type: "string" },
     pageCount: { type: "integer", minimum: 1 },
     byteSize: { type: "integer", minimum: 1 },
@@ -39,6 +42,8 @@ const validateRecord = compileSchema<ImportRecord>({
 });
 
 type ImportStore = ReturnType<typeof createImportStore>;
+
+const importKind = (record: ImportRecord): ImportKind => record.kind ?? DEFAULT_IMPORT_KIND;
 
 function createImportStore(config: AppConfig) {
   const layout = config.workspace;
@@ -73,13 +78,14 @@ function createImportStore(config: AppConfig) {
     root,
     paths,
     get,
-    async create(input: { bytes: Uint8Array; originalName: string; pageCount: number }) {
+    async create(input: { bytes: Uint8Array; originalName: string; kind: ImportKind; pageCount: number }) {
       const id = createId();
       await ensureDirectory(directory(id));
       await writeFileAtomic(paths.source(id), input.bytes);
       const record: ImportRecord = {
         id,
         originalName: input.originalName,
+        kind: input.kind,
         createdAt: new Date().toISOString(),
         pageCount: input.pageCount,
         byteSize: input.bytes.byteLength,
@@ -107,5 +113,5 @@ function createImportStore(config: AppConfig) {
   };
 }
 
-export { createImportStore };
+export { createImportStore, importKind };
 export type { ImportRecord, ImportStore };

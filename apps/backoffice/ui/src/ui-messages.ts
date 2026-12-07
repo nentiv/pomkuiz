@@ -18,8 +18,13 @@ const UI_MESSAGES = Object.freeze({
     export: (path: string) => `Export vers ${path}`,
   }),
   upload: Object.freeze({
-    title: "Importer un PDF Moodle",
-    hint: "Glissez un PDF ici ou choisissez un fichier. L'extraction démarre automatiquement.",
+    title: "Importer un PDF",
+    hint: "Choisissez le type de PDF, puis glissez-le ici ou choisissez un fichier. Le traitement démarre automatiquement.",
+    kind: "Type de PDF",
+    kinds: Object.freeze({
+      "moodle-review": "QCM Moodle corrigé",
+      "revision-sheet": "Fiche question → réponse",
+    }),
     choose: "Choisir un PDF",
     uploading: "Envoi…",
   }),

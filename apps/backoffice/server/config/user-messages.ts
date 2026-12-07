@@ -12,6 +12,9 @@ const ISSUE_MESSAGES = Object.freeze({
   invalidFormula: "Formule LaTeX invalide : « {formula} ».",
   figureNotSnapped: "Figure recadrée d'après la position estimée : vérifier le cadrage.",
   figureTargetUnknown: "Figure rattachée à une proposition inconnue « {target} » : placée dans l'énoncé.",
+  wrongChoiceCount: "{count} propositions au lieu de {expected}.",
+  correctCountOutOfRange: "{count} bonne(s) réponse(s) : attendu entre {min} et {max}.",
+  duplicateChoice: "Proposition en double : « {text} ».",
 });
 
 const ERROR_MESSAGES = Object.freeze({

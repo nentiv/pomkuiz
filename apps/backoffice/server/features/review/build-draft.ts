@@ -1,5 +1,6 @@
 import { slugify } from "@pomkuiz/quiz-contract";
 import type { AppConfig } from "../../config/app-config.ts";
+import type { ImportKind } from "../../config/import-kinds.ts";
 import { TITLE_DATES } from "../../config/title-dates.ts";
 import { ISSUE_MESSAGES } from "../../config/user-messages.ts";
 import { createId } from "../../shared/identifiers.ts";
@@ -30,16 +31,28 @@ function sourceOf(assembled: AssembledQuestion, plan: ImportPlan): SourceLocatio
   };
 }
 
+interface QuestionContext {
+  plan: ImportPlan;
+  pdf: PdfHandle;
+  importId: string;
+  assets: AssetService;
+  config: AppConfig;
+  kind: ImportKind;
+}
+
+const NUMBERED_BY_POSITION: ReadonlySet<ImportKind> = new Set(["revision-sheet"]);
+
 async function buildQuestion(
   assembled: AssembledQuestion,
-  context: { plan: ImportPlan; pdf: PdfHandle; importId: string; assets: AssetService; config: AppConfig },
+  position: number,
+  context: QuestionContext,
 ): Promise<DraftQuestion> {
   const { question } = assembled;
-  const issues = [...question.issues, ...reviewAssembledQuestion(assembled)];
+  const issues = [...question.issues, ...reviewAssembledQuestion(assembled, context.kind)];
   const draft: DraftQuestion = {
     key: createId(),
     status: "unverified",
-    number: question.number,
+    number: question.number ?? (NUMBERED_BY_POSITION.has(context.kind) ? position + 1 : null),
     type: question.type,
     prompt: question.prompt,
     explanation: question.explanation ?? "",
@@ -85,18 +98,20 @@ async function buildDraft(input: {
   pdf: PdfHandle;
   assets: AssetService;
   config: AppConfig;
+  kind: ImportKind;
   titleCharacters: number;
 }): Promise<Draft> {
   const assembled = assembleQuestions(input.results);
   const questions: DraftQuestion[] = [];
-  for (const item of assembled)
+  for (const [position, item] of assembled.entries())
     questions.push(
-      await buildQuestion(item, {
+      await buildQuestion(item, position, {
         plan: input.plan,
         pdf: input.pdf,
         importId: input.record.id,
         assets: input.assets,
         config: input.config,
+        kind: input.kind,
       }),
     );
   const title = defaultQuizTitle({

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { DEFAULT_IMPORT_KIND, IMPORT_KINDS, type ImportKind } from "../../../../server/config/import-kinds.ts";
 import type { JobProgress, JobStatus } from "../../../../server/features/jobs/job-state.ts";
 import { href } from "../../app/hash-router.ts";
 import { UI_CONFIG } from "../../ui-config.ts";
@@ -15,10 +16,12 @@ import {
   Pill,
   ProgressBar,
   SectionLabel,
+  Segmented,
   type Tone,
 } from "@pomkuiz/design-system";
 
 const FINAL_STATUSES = new Set(["completed", "failed", "paused"]);
+const KIND_OPTIONS = IMPORT_KINDS.map((kind) => ({ value: kind, label: UI_MESSAGES.upload.kinds[kind] }));
 const STATUS_TONES: Readonly<Record<JobStatus, Tone>> = Object.freeze({
   queued: "neutral",
   preparing: "accent",
@@ -45,6 +48,7 @@ function HealthBanner({ health }: { health: Health | null }) {
 function UploadZone({ onUploaded, onError }: { onUploaded: () => void; onError: (message: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
+  const [kind, setKind] = useState<ImportKind>(DEFAULT_IMPORT_KIND);
   const input = useRef<HTMLInputElement>(null);
   const zone = useRef<HTMLElement>(null);
   const send = useCallback(
@@ -53,7 +57,7 @@ function UploadZone({ onUploaded, onError }: { onUploaded: () => void; onError: 
       if (!file) return;
       setBusy(true);
       try {
-        await api.uploadPdf(file);
+        await api.uploadPdf(file, kind);
         onUploaded();
       } catch (failure) {
         onError(describeError(failure));
@@ -61,7 +65,7 @@ function UploadZone({ onUploaded, onError }: { onUploaded: () => void; onError: 
         setBusy(false);
       }
     },
-    [onUploaded, onError],
+    [kind, onUploaded, onError],
   );
 
   useEffect(() => {
@@ -96,6 +100,14 @@ function UploadZone({ onUploaded, onError }: { onUploaded: () => void; onError: 
         <div class="dropzone-text">
           <h2 class="dropzone-title">{UI_MESSAGES.upload.title}</h2>
           <p class="muted">{UI_MESSAGES.upload.hint}</p>
+          <Segmented
+            name="import-kind"
+            legend={UI_MESSAGES.upload.kind}
+            options={KIND_OPTIONS}
+            value={kind}
+            onChange={setKind}
+            hideLegend
+          />
         </div>
         <Button
           variant="primary"
@@ -159,6 +171,9 @@ function ImportCard({
         </div>
         <Pill tone={STATUS_TONES[job.status]}>{messages.status[job.status]}</Pill>
       </div>
+      {item.kind && item.kind !== DEFAULT_IMPORT_KIND && (
+        <Pill tone="accent">{UI_MESSAGES.upload.kinds[item.kind]}</Pill>
+      )}
       {job.total > 0 && job.status !== "completed" && (
         <div class="import-progress">
           <ProgressBar value={job.done} max={job.total} label={messages.progress(job.done, job.total)} />

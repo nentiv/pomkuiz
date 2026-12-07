@@ -28,4 +28,5 @@ function buildRetryPrompt(basePrompt: string, error: string): string {
   return `${basePrompt}\n\n${fillTemplate(OCR_PROMPT.retry, { error })}`;
 }
 
-export { buildSegmentPrompt, buildRetryPrompt };
+export { ROW_SEPARATOR, buildSegmentPrompt, buildRetryPrompt };
+export type { SegmentPromptInput };

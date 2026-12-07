@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-08-fiche-par-coeur-biochimie",
+  "title": "2026-12-08 Fiche par cœur · Biochimie",
+  "section": "Fiches de révision",
+  "updatedAt": "2026-12-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple",
+      "prompt": "À propos des acides aminés basiques :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La lysine est un acide aminé basique.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "L'aspartate est un acide aminé basique.",
+          "correct": false,
+          "explanation": "L'aspartate est un acide aminé acide, chargé négativement à pH 7."
+        },
+        {
+          "id": "c",
+          "text": "L'histidine porte un cycle imidazole.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Les acides aminés basiques sont chargés négativement à pH 7.",
+          "correct": false,
+          "explanation": "Ils sont chargés positivement à pH 7."
+        },
+        {
+          "id": "e",
+          "text": "L'arginine est un acide aminé basique.",
+          "correct": true
+        }
+      ],
+      "explanation": "Lysine · Arginine · Histidine\nChargés + à pH 7. Histidine = cycle imidazole."
+    },
+    {
+      "id": "q2",
+      "type": "multiple",
+      "prompt": "Concernant les acides aminés acides :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La glutamine est un acide aminé acide.",
+          "correct": false,
+          "explanation": "La glutamine est l'amide du glutamate, ce n'est pas un acide aminé acide."
+        },
+        {
+          "id": "b",
+          "text": "Le glutamate (Glu) est un acide aminé acide.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Ils sont chargés positivement à pH 7.",
+          "correct": false,
+          "explanation": "Ils sont chargés négativement à pH 7."
+        },
+        {
+          "id": "d",
+          "text": "L'aspartate (Asp) est un acide aminé acide.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "L'asparagine est l'amide de l'aspartate.",
+          "correct": true,
+          "explanation": "Leurs amides : asparagine et glutamine."
+        }
+      ],
+      "explanation": "Aspartate (Asp) · Glutamate (Glu)\nChargés − à pH 7. Leurs amides : Asparagine, Glutamine."
+    },
+    {
+      "id": "q3",
+      "type": "multiple",
+      "prompt": "À propos des acides aminés aromatiques :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La phénylalanine est un acide aminé aromatique.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Le tryptophane porte un noyau phénol.",
+          "correct": false,
+          "explanation": "Le tryptophane porte un noyau indole ; c'est la tyrosine qui porte un phénol."
+        },
+        {
+          "id": "c",
+          "text": "La tyrosine porte un groupement OH sur son cycle.",
+          "correct": true,
+          "explanation": "Tyr = phénol."
+        },
+        {
+          "id": "d",
+          "text": "L'absorption à 280 nm est surtout due à la tyrosine.",
+          "correct": false,
+          "explanation": "Elle est surtout due au tryptophane, puis à la tyrosine."
+        },
+        {
+          "id": "e",
+          "text": "Leur absorbance à 280 nm permet de doser les protéines.",
+          "correct": true
+        }
+      ],
+      "explanation": "Phénylalanine · Tyrosine · Tryptophane\nTyr = phénol (OH sur le cycle) · Trp = indole\nAbsorbent à 280 nm : Trp surtout, puis Tyr → sert à doser les protéines."
+    },
+    {
+      "id": "q4",
+      "type": "multiple",
+      "prompt": "Concernant les acides aminés soufrés :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La méthionine est un acide aminé soufré.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La sérine est un acide aminé soufré.",
+          "correct": false,
+          "explanation": "La sérine porte un OH, pas de soufre ; les soufrés sont la cystéine et la méthionine."
+        },
+        {
+          "id": "c",
+          "text": "Deux méthionines forment un pont disulfure.",
+          "correct": false,
+          "explanation": "Le pont disulfure se forme entre deux cystéines."
+        },
+        {
+          "id": "d",
+          "text": "La cystéine est un acide aminé soufré.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Un pont disulfure est une liaison $\\ce{S-S}$ entre deux cystéines.",
+          "correct": true
+        }
+      ],
+      "explanation": "Cystéine · Méthionine\n2 cystéines → pont disulfure (S–S)."
+    },
+    {
+      "id": "q5",
+      "type": "multiple",
+      "prompt": "À propos des acides aminés essentiels :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "On en compte 10.",
+          "correct": false,
+          "explanation": "Ils sont au nombre de 8 : Val, Leu, Ile, Phe, Trp, Met, Thr, Lys."
+        },
+        {
+          "id": "b",
+          "text": "Ils doivent être apportés par l'alimentation.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "La tyrosine est un acide aminé essentiel.",
+          "correct": false,
+          "explanation": "Elle ne figure pas dans la liste ; c'est la phénylalanine qui est essentielle."
+        },
+        {
+          "id": "d",
+          "text": "L'histidine et l'arginine sont dites semi-essentielles.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "La leucine et la thréonine sont des acides aminés essentiels.",
+          "correct": true
+        }
+      ],
+      "explanation": "Val · Leu · Ile · Phe · Trp · Met · Thr · Lys\n8, à apporter par l'alimentation. Semi-essentiels : Histidine, Arginine."
+    },
+    {
+      "id": "q6",
+      "type": "multiple",
+      "prompt": "Concernant la glycine :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "C'est le plus petit des acides aminés.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle possède un carbone asymétrique.",
+          "correct": false,
+          "explanation": "La glycine n'a pas de carbone asymétrique."
+        },
+        {
+          "id": "c",
+          "text": "C'est un neurotransmetteur excitateur.",
+          "correct": false,
+          "explanation": "C'est un neurotransmetteur inhibiteur."
+        },
+        {
+          "id": "d",
+          "text": "C'est un neurotransmetteur inhibiteur.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "C'est un acide aminé soufré.",
+          "correct": false,
+          "explanation": "Les soufrés sont la cystéine et la méthionine."
+        }
+      ],
+      "explanation": "Le plus petit · pas de carbone asymétrique\nNeurotransmetteur inhibiteur."
+    },
+    {
+      "id": "q7",
+      "type": "multiple",
+      "prompt": "À propos de la glutamine :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle est un acide aminé acide chargé négativement à pH 7.",
+          "correct": false,
+          "explanation": "C'est l'amide du glutamate ; le glutamate est l'acide aminé acide."
+        },
+        {
+          "id": "b",
+          "text": "Elle transporte l'ammoniac ($\\ce{NH3}$) dans le sang.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "C'est l'acide aminé le plus abondant du plasma.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Elle transporte le dioxyde de carbone ($\\ce{CO2}$) dans le sang.",
+          "correct": false,
+          "explanation": "Elle transporte l'ammoniac, pas le $\\ce{CO2}$."
+        },
+        {
+          "id": "e",
+          "text": "C'est l'acide aminé le moins abondant du plasma.",
+          "correct": false,
+          "explanation": "C'est au contraire le plus abondant du plasma."
+        }
+      ],
+      "explanation": "Transporte l'ammoniac (NH₃) dans le sang\nAcide aminé le plus abondant du plasma."
+    },
+    {
+      "id": "q8",
+      "type": "multiple",
+      "prompt": "Concernant les dérivés du tryptophane :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Le tryptophane est le précurseur de la dopamine.",
+          "correct": false,
+          "explanation": "La dopamine dérive de la tyrosine."
+        },
+        {
+          "id": "b",
+          "text": "Le tryptophane est le précurseur de la sérotonine.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "La mélatonine est synthétisée à partir de la sérotonine.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "La sérotonine est synthétisée à partir de la mélatonine.",
+          "correct": false,
+          "explanation": "L'ordre est inversé : sérotonine → mélatonine."
+        },
+        {
+          "id": "e",
+          "text": "Le tryptophane est le précurseur de l'adrénaline.",
+          "correct": false,
+          "explanation": "L'adrénaline dérive de la tyrosine."
+        }
+      ],
+      "explanation": "Trp → sérotonine → mélatonine"
+    },
+    {
+      "id": "q9",
+      "type": "multiple",
+      "prompt": "À propos des dérivés de la tyrosine :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La tyrosine est le précurseur de la L-DOPA.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La noradrénaline est synthétisée à partir de l'adrénaline.",
+          "correct": false,
+          "explanation": "L'ordre est inversé : noradrénaline → adrénaline."
+        },
+        {
+          "id": "c",
+          "text": "La tyrosine est le précurseur de la mélatonine.",
+          "correct": false,
+          "explanation": "La mélatonine dérive du tryptophane via la sérotonine."
+        },
+        {
+          "id": "d",
+          "text": "La dopamine est synthétisée à partir de la L-DOPA.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "La tyrosine est le précurseur des hormones thyroïdiennes.",
+          "correct": true,
+          "explanation": "Aussi : hormones thyroïdiennes et mélanine."
+        }
+      ],
+      "explanation": "Tyr → L-DOPA → dopamine → noradrénaline → adrénaline\nAussi : hormones thyroïdiennes, mélanine."
+    },
+    {
+      "id": "q10",
+      "type": "multiple",
+      "prompt": "À propos des acides aminés précurseurs de molécules biologiquement actives :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "L'arginine est le précurseur de l'histamine.",
+          "correct": false,
+          "explanation": "L'histamine dérive de l'histidine ; l'arginine donne le NO."
+        },
+        {
+          "id": "b",
+          "text": "L'histidine est le précurseur de l'histamine.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Le glutamate est le précurseur du GABA.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Le glutamate est le précurseur du monoxyde d'azote (NO).",
+          "correct": false,
+          "explanation": "Le NO dérive de l'arginine ; le glutamate donne le GABA."
+        },
+        {
+          "id": "e",
+          "text": "L'arginine est le précurseur du monoxyde d'azote (NO).",
+          "correct": true
+        }
+      ],
+      "explanation": "His → histamine · Glu → GABA · Arg → NO"
+    },
+    {
+      "id": "q11",
+      "type": "multiple",
+      "prompt": "Concernant l'urée :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle est fabriquée dans le foie.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle est fabriquée principalement dans le rein.",
+          "correct": false,
+          "explanation": "L'urée est synthétisée dans le foie ; le rein assure son élimination."
+        },
+        {
+          "id": "c",
+          "text": "Elle est éliminée par le rein.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Elle est éliminée principalement par voie biliaire.",
+          "correct": false,
+          "explanation": "L'urée est éliminée par le rein, dans les urines."
+        },
+        {
+          "id": "e",
+          "text": "Elle sert à éliminer l'azote, l'ammoniac $\\ce{NH3}$ étant toxique.",
+          "correct": true
+        }
+      ],
+      "explanation": "Fabriquée dans le FOIE, éliminée par le REIN\nSert à éliminer l'azote (NH₃ toxique)."
+    },
+    {
+      "id": "q12",
+      "type": "multiple",
+      "prompt": "À propos de la liaison peptidique :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Il s'agit d'une liaison de type amide.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle permet une libre rotation autour de l'axe C–N.",
+          "correct": false,
+          "explanation": "La liaison peptidique est plane et rigide, sans libre rotation."
+        },
+        {
+          "id": "c",
+          "text": "Elle adopte le plus souvent une configuration trans.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Elle se forme avec gain d'une molécule de $\\ce{H2O}$.",
+          "correct": false,
+          "explanation": "Sa formation s'accompagne d'une perte d'une molécule d'eau."
+        },
+        {
+          "id": "e",
+          "text": "Elle unit le COOH d'un acide aminé au $\\ce{NH2}$ du suivant.",
+          "correct": true
+        }
+      ],
+      "explanation": "Amide · plane · rigide · trans\nEntre le COOH d'un acide aminé et le NH₂ du suivant, avec perte d'une H₂O."
+    },
+    {
+      "id": "q13",
+      "type": "multiple",
+      "prompt": "Concernant les niveaux de structure des protéines :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La structure primaire correspond à l'ordre des acides aminés.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La structure secondaire est stabilisée par des ponts disulfure.",
+          "correct": false,
+          "explanation": "La structure secondaire (hélice $\\alpha$, feuillet $\\beta$) repose sur des liaisons hydrogène."
+        },
+        {
+          "id": "c",
+          "text": "La structure tertiaire correspond au repliement en 3D de la chaîne.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "La structure quaternaire correspond à l'hélice $\\alpha$ et au feuillet $\\beta$.",
+          "correct": false,
+          "explanation": "Hélice $\\alpha$ et feuillet $\\beta$ relèvent de la structure secondaire."
+        },
+        {
+          "id": "e",
+          "text": "La structure quaternaire correspond à plusieurs chaînes assemblées.",
+          "correct": true
+        }
+      ],
+      "explanation": "Primaire · Secondaire · Tertiaire · Quaternaire\nPrimaire = ordre des acides aminés\nSecondaire = hélice α, feuillet β (liaisons hydrogène)\nTertiaire = repliement en 3D (ponts disulfure, hydrophobe)\nQuaternaire = plusieurs chaînes assemblées"
+    },
+    {
+      "id": "q14",
+      "type": "multiple",
+      "prompt": "À propos de l'hémoglobine :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle est formée de 4 chaînes : 2 chaînes $\\alpha$ et 2 chaînes $\\beta$.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle fixe au maximum 2 molécules d'$\\ce{O2}$.",
+          "correct": false,
+          "explanation": "Elle possède 4 hèmes et fixe 4 $\\ce{O2}$."
+        },
+        {
+          "id": "c",
+          "text": "L'$\\ce{O2}$ est fixé par le fer $\\ce{Fe^3+}$ de l'hème.",
+          "correct": false,
+          "explanation": "C'est le fer ferreux $\\ce{Fe^2+}$ qui fixe l'$\\ce{O2}$."
+        },
+        {
+          "id": "d",
+          "text": "Sa courbe de saturation en $\\ce{O2}$ est sigmoïde.",
+          "correct": true,
+          "explanation": "Par coopérativité, le 1er $\\ce{O2}$ fixé aide les suivants."
+        },
+        {
+          "id": "e",
+          "text": "Comme la myoglobine, elle présente une courbe hyperbolique.",
+          "correct": false,
+          "explanation": "Seule la myoglobine (1 chaîne) a une courbe en hyperbole."
+        }
+      ],
+      "explanation": "4 chaînes (2 α + 2 β) · 4 hèmes · 4 O₂\nLe fer Fe²⁺ de l'hème fixe l'O₂.\nCoopérativité : le 1er O₂ fixé aide les suivants → courbe en S (sigmoïde).\nMyoglobine : 1 seule chaîne, courbe en hyperbole, garde l'O₂ dans le muscle."
+    },
+    {
+      "id": "q15",
+      "type": "multiple",
+      "prompt": "Concernant les facteurs favorisant la libération de l'$\\ce{O2}$ par l'hémoglobine :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Une augmentation du pH favorise la libération de l'$\\ce{O2}$.",
+          "correct": false,
+          "explanation": "C'est une baisse du pH qui fait lâcher l'$\\ce{O2}$."
+        },
+        {
+          "id": "b",
+          "text": "Une augmentation du $\\ce{CO2}$ favorise la libération de l'$\\ce{O2}$.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Une augmentation du 2,3-BPG favorise la libération de l'$\\ce{O2}$.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Une baisse de la température favorise la libération de l'$\\ce{O2}$.",
+          "correct": false,
+          "explanation": "C'est une hausse de température qui favorise la libération."
+        },
+        {
+          "id": "e",
+          "text": "Ces facteurs décalent la courbe de saturation vers la gauche.",
+          "correct": false,
+          "explanation": "La courbe se décale vers la droite."
+        }
+      ],
+      "explanation": "pH ↓ · CO₂ ↑ · 2,3-BPG ↑ · température ↑\n= ce qui se passe dans un muscle qui travaille. La courbe se décale à DROITE."
+    },
+    {
+      "id": "q16",
+      "type": "multiple",
+      "prompt": "À propos de la classification des enzymes en 7 classes :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La classe 1 correspond aux oxydoréductases.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La classe 4 correspond aux ligases.",
+          "correct": false,
+          "explanation": "La classe 4 correspond aux lyases ; les ligases sont la classe 6."
+        },
+        {
+          "id": "c",
+          "text": "La classe 7 correspond aux translocases.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Une kinase appartient à la classe des hydrolases.",
+          "correct": false,
+          "explanation": "Une kinase est une transférase (elle transfère un phosphate)."
+        },
+        {
+          "id": "e",
+          "text": "Une phosphatase appartient à la classe des hydrolases.",
+          "correct": true
+        }
+      ],
+      "explanation": "1 Oxydoréductases · 2 Transférases · 3 Hydrolases · 4 Lyases · 5 Isomérases · 6 Ligases · 7 Translocases\nKinase = transférase (transfère un phosphate). Phosphatase = hydrolase."
+    },
+    {
+      "id": "q17",
+      "type": "multiple",
+      "prompt": "Concernant l'effet d'une enzyme sur une réaction :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle abaisse l'énergie d'activation de la réaction.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle rend le $\\Delta G$ de la réaction plus négatif.",
+          "correct": false,
+          "explanation": "Une enzyme ne modifie pas le $\\Delta G$."
+        },
+        {
+          "id": "c",
+          "text": "Elle déplace l'équilibre vers la formation des produits.",
+          "correct": false,
+          "explanation": "Une enzyme ne modifie pas l'équilibre."
+        },
+        {
+          "id": "d",
+          "text": "Elle accélère la vitesse de la réaction.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Elle augmente l'énergie d'activation de la réaction.",
+          "correct": false,
+          "explanation": "Elle la baisse, elle ne l'augmente pas."
+        }
+      ],
+      "explanation": "Elle baisse l'énergie d'activation\nElle ne change PAS le ΔG ni l'équilibre. Elle accélère seulement."
+    },
+    {
+      "id": "q18",
+      "type": "multiple",
+      "prompt": "Concernant la terminologie des réactions enzymatiques :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Une phosphorylation ajoute un phosphate et est catalysée par une kinase.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Une décarboxylation ajoute une molécule de $\\ce{CO2}$ au substrat.",
+          "correct": false,
+          "explanation": "Une décarboxylation enlève un $\\ce{CO2}$."
+        },
+        {
+          "id": "c",
+          "text": "Une transamination enlève définitivement un $\\ce{NH2}$ du substrat.",
+          "correct": false,
+          "explanation": "La transamination déplace un $\\ce{NH2}$ ; c'est la désamination qui l'enlève."
+        },
+        {
+          "id": "d",
+          "text": "Une hydroxylation ajoute un groupement OH au substrat.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Une oxydation correspond à un gain d'électrons ou d'H.",
+          "correct": false,
+          "explanation": "L'oxydation est une perte d'électrons ou d'H ; le gain est une réduction."
+        }
+      ],
+      "explanation": "le mot dit ce qu'on ajoute ou enlève\nphosphorylation = ajoute un phosphate (kinase) · dé- = l'enlève (phosphatase)\ndécarboxylation = enlève un CO₂ · désamination = enlève un NH₂\ntransamination = déplace un NH₂ · hydroxylation = ajoute un OH\noxydation = perd des électrons ou des H · réduction = en gagne"
+    },
+    {
+      "id": "q19",
+      "type": "multiple",
+      "prompt": "À propos de la structure d'un glycérophospholipide :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Son squelette est constitué d'une molécule de glycérol.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Il porte deux acides gras estérifiés sur le squelette.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Son squelette est constitué d'une molécule de sphingosine.",
+          "correct": false,
+          "explanation": "La sphingosine est le squelette de la sphingomyéline, pas des glycérophospholipides."
+        },
+        {
+          "id": "d",
+          "text": "Une tête sérine définit la phosphatidylsérine.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "C'est une molécule entièrement apolaire des membranes.",
+          "correct": false,
+          "explanation": "Il est amphiphile : tête polaire et queues apolaires."
+        }
+      ],
+      "explanation": "Glycérol + 2 acides gras + phosphate + tête\nTête sérine = phosphatidylsérine · tête choline = phosphatidylcholine\nConstituant des membranes. Amphiphile (tête polaire, queues apolaires).\nen rouge : là où chaque phospholipase coupe"
+    },
+    {
+      "id": "q20",
+      "type": "multiple",
+      "prompt": "Concernant les sites de coupure des phospholipases sur un glycérophospholipide :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La phospholipase A2 coupe au niveau de l'acide gras 2.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La phospholipase C coupe entre le phosphate et la tête.",
+          "correct": false,
+          "explanation": "La phospholipase C coupe avant le phosphate ; c'est la D qui coupe après."
+        },
+        {
+          "id": "c",
+          "text": "L'action de la phospholipase A1 libère un acide gras et un lysophospholipide.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "L'action de la phospholipase C libère un diacylglycérol et une tête phosphorylée.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "L'action de la phospholipase D libère un diacylglycérol et une tête phosphorylée.",
+          "correct": false,
+          "explanation": "Ce sont les produits de la phospholipase C, qui coupe avant le phosphate."
+        }
+      ],
+      "explanation": "A1 = acide gras 1 · A2 = acide gras 2 · C = avant le phosphate · D = après le phosphate\nA1 ou A2 → un acide gras libre + un lysophospholipide\nC → diacylglycérol (apolaire) + tête phosphorylée"
+    },
+    {
+      "id": "q21",
+      "type": "multiple",
+      "prompt": "À propos de la sphingomyéline :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Son squelette est formé par la sphingosine.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Son squelette contient une molécule de glycérol.",
+          "correct": false,
+          "explanation": "La sphingomyéline ne contient pas de glycérol."
+        },
+        {
+          "id": "c",
+          "text": "Elle porte un seul acide gras.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Sa tête polaire est une phosphocholine.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Sa tête polaire est une phosphosérine.",
+          "correct": false,
+          "explanation": "La sphingomyéline porte une phosphocholine."
+        }
+      ],
+      "explanation": "Sphingosine (pas de glycérol) + 1 acide gras + phosphocholine\nDans la gaine de myéline."
+    },
+    {
+      "id": "q22",
+      "type": "multiple",
+      "prompt": "Concernant la nomenclature oméga ($\\omega$) des acides gras :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "La position $\\omega$ se compte à partir du $\\ce{CH3}$ terminal.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "L'EPA et le DHA sont des acides gras $\\omega 3$.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "L'acide arachidonique est un acide gras $\\omega 3$.",
+          "correct": false,
+          "explanation": "L'acide arachidonique est un $\\omega 6$."
+        },
+        {
+          "id": "d",
+          "text": "L'acide oléique est un acide gras $\\omega 6$.",
+          "correct": false,
+          "explanation": "L'acide oléique est un $\\omega 9$."
+        },
+        {
+          "id": "e",
+          "text": "L'acide linoléique ($\\omega 6$) est un acide gras essentiel.",
+          "correct": true
+        }
+      ],
+      "explanation": "Je compte à partir du CH₃ du bout\nω3 : α-linolénique, EPA, DHA · ω6 : linoléique, arachidonique · ω9 : oléique\nEssentiels : linoléique (ω6) et α-linolénique (ω3)."
+    },
+    {
+      "id": "q23",
+      "type": "multiple",
+      "prompt": "À propos des isoprénoïdes :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ils sont fabriqués à partir d'une unité isoprène à 5 carbones.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Ils sont fabriqués à partir d'une unité isoprène à 6 carbones.",
+          "correct": false,
+          "explanation": "L'isoprène compte 5 carbones."
+        },
+        {
+          "id": "c",
+          "text": "Les vitamines A, E et K font partie des isoprénoïdes.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Le coenzyme Q (ubiquinone) fait partie des isoprénoïdes.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "La vitamine C fait partie des isoprénoïdes.",
+          "correct": false,
+          "explanation": "Seules les vitamines A, E, K sont citées ; la vitamine C n'est pas un isoprénoïde."
+        }
+      ],
+      "explanation": "Fabriqués à partir d'isoprène (5 C)\nTerpènes · vitamines A, E, K · coenzyme Q (ubiquinone) · le cholestérol lui-même"
+    },
+    {
+      "id": "q24",
+      "type": "multiple",
+      "prompt": "Concernant les dérivés du cholestérol :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Les acides biliaires dérivent du cholestérol.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La vitamine K dérive du cholestérol.",
+          "correct": false,
+          "explanation": "La vitamine K est un isoprénoïde mais pas un dérivé du cholestérol ; c'est la vitamine D."
+        },
+        {
+          "id": "c",
+          "text": "La vitamine D dérive du cholestérol.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Le cortisol est une hormone stéroïde dérivée du cholestérol.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "L'adrénaline est une hormone dérivée du cholestérol.",
+          "correct": false,
+          "explanation": "L'adrénaline dérive de la tyrosine, ce n'est pas un stéroïde."
+        }
+      ],
+      "explanation": "Acides biliaires · hormones stéroïdes · vitamine D\nStéroïdes : cortisol, aldostérone, testostérone, œstrogènes, progestérone"
+    },
+    {
+      "id": "q25",
+      "type": "multiple",
+      "prompt": "Concernant la glycolyse :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle se déroule dans le cytoplasme.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle transforme une molécule de glucose en 2 pyruvates.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Son gain est de 2 ATP et 2 $\\ce{FADH2}$.",
+          "correct": false,
+          "explanation": "Le gain est de 2 ATP et 2 NADH, pas de $\\ce{FADH2}$."
+        },
+        {
+          "id": "d",
+          "text": "Elle ne peut fonctionner qu'en présence d'oxygène.",
+          "correct": false,
+          "explanation": "La glycolyse marche avec OU sans oxygène."
+        },
+        {
+          "id": "e",
+          "text": "La pyruvate kinase catalyse l'une de ses 3 réactions irréversibles.",
+          "correct": true,
+          "explanation": "Les 3 réactions irréversibles : hexokinase, PFK-1, pyruvate kinase."
+        }
+      ],
+      "explanation": "Cytoplasme · glucose → 2 pyruvates · gain : 2 ATP + 2 NADH\n10 réactions. Marche avec OU sans oxygène.\n1re réaction : hexokinase (glucokinase dans le foie) phosphoryle le glucose.\n3 réactions irréversibles : hexokinase, PFK-1, pyruvate kinase (la dernière)."
+    },
+    {
+      "id": "q26",
+      "type": "multiple",
+      "prompt": "À propos du cycle de Krebs :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Il se déroule dans l'espace inter-membranaire de la mitochondrie.",
+          "correct": false,
+          "explanation": "Il se déroule dans la matrice de la mitochondrie."
+        },
+        {
+          "id": "b",
+          "text": "Un tour de cycle produit 3 NADH.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Un tour de cycle produit 2 $\\ce{FADH2}$.",
+          "correct": false,
+          "explanation": "Un tour produit 1 seul $\\ce{FADH2}$."
+        },
+        {
+          "id": "d",
+          "text": "Il débute par la condensation d'acétyl-CoA et d'oxaloacétate en citrate.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Un tour de cycle libère 2 $\\ce{CO2}$.",
+          "correct": true
+        }
+      ],
+      "explanation": "Matrice de la mitochondrie · 1 tour = 3 NADH + 1 FADH₂ + 1 GTP + 2 CO₂\nDépart : acétyl-CoA + oxaloacétate → citrate.\nLié à la chaîne respiratoire, qui réoxyde NADH et FADH₂."
+    },
+    {
+      "id": "q27",
+      "type": "multiple",
+      "prompt": "Concernant la chaîne respiratoire mitochondriale :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle est située dans la membrane externe de la mitochondrie.",
+          "correct": false,
+          "explanation": "Elle est située dans la membrane INTERNE."
+        },
+        {
+          "id": "b",
+          "text": "Elle comprend les complexes I à IV.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Le coenzyme Q et le cytochrome c en sont les éléments mobiles.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Elle pousse les protons de l'espace inter-membranaire vers la matrice.",
+          "correct": false,
+          "explanation": "Elle pousse les protons vers l'espace inter-membranaire."
+        },
+        {
+          "id": "e",
+          "text": "L'accepteur final des électrons est $\\ce{O2}$, réduit en $\\ce{H2O}$.",
+          "correct": true
+        }
+      ],
+      "explanation": "Membrane INTERNE de la mitochondrie\nComplexes I à IV. Éléments mobiles : coenzyme Q et cytochrome c.\nElle consomme NADH et FADH₂ et pousse les protons vers l'espace inter-membranaire.\nAccepteur final des électrons : O₂ → H₂O."
+    },
+    {
+      "id": "q28",
+      "type": "multiple",
+      "prompt": "À propos de l'ATP synthase :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle est située dans la membrane interne de la mitochondrie.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle est située dans la membrane externe de la mitochondrie.",
+          "correct": false,
+          "explanation": "Elle est située dans la membrane interne."
+        },
+        {
+          "id": "c",
+          "text": "Le flux de protons va de la matrice vers l'espace inter-membranaire.",
+          "correct": false,
+          "explanation": "Le flux va de l'espace inter-membranaire vers la matrice."
+        },
+        {
+          "id": "d",
+          "text": "Elle produit de l'ATP grâce à l'entrée des protons dans la matrice.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Elle produit de l'ATP grâce à la sortie des protons vers le cytoplasme.",
+          "correct": false,
+          "explanation": "Les protons rentrent dans la matrice, ils ne sortent pas vers le cytoplasme."
+        }
+      ],
+      "explanation": "Membrane interne · les protons rentrent dans la matrice → ATP\nFlux de protons : espace inter-membranaire → matrice."
+    },
+    {
+      "id": "q29",
+      "type": "multiple",
+      "prompt": "Concernant la $\\beta$-oxydation :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle assure la dégradation des acides gras.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Elle se déroule dans le cytoplasme.",
+          "correct": false,
+          "explanation": "Elle se déroule dans la matrice de la mitochondrie ; c'est la synthèse des acides gras qui est cytoplasmique."
+        },
+        {
+          "id": "c",
+          "text": "Chaque tour raccourcit l'acide gras de 2 carbones.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Chaque tour produit 1 acétyl-CoA, 1 NADH et 1 $\\ce{FADH2}$.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "La synthèse des acides gras emprunte la même voie en sens inverse.",
+          "correct": false,
+          "explanation": "La synthèse des acides gras est une autre voie, située dans le cytoplasme."
+        }
+      ],
+      "explanation": "DÉGRADE les acides gras · matrice de la mitochondrie\n1 tour = − 2 carbones → 1 acétyl-CoA + 1 NADH + 1 FADH₂\nEntrée dans la mitochondrie grâce à la carnitine.\nLa SYNTHÈSE des acides gras, c'est une autre voie, dans le cytoplasme."
+    },
+    {
+      "id": "q30",
+      "type": "multiple",
+      "prompt": "À propos de l'acétyl-CoA :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Il est considéré comme le carrefour du métabolisme.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Il peut provenir du glucose, via le pyruvate.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Il ne peut pas provenir des acides aminés.",
+          "correct": false,
+          "explanation": "L'acétyl-CoA peut aussi provenir des acides aminés."
+        },
+        {
+          "id": "d",
+          "text": "Il peut provenir des acides gras, via la $\\beta$-oxydation.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Il est le produit final direct de la glycolyse.",
+          "correct": false,
+          "explanation": "Le produit final de la glycolyse est le pyruvate, qui donne ensuite l'acétyl-CoA."
+        }
+      ],
+      "explanation": "Le carrefour du métabolisme\nVient du glucose (pyruvate), des acides gras (β-oxydation), des acides aminés → entre dans Krebs."
+    },
+    {
+      "id": "q31",
+      "type": "multiple",
+      "prompt": "Concernant le catabolisme et l'anabolisme :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Le catabolisme correspond aux voies de dégradation.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "L'anabolisme libère de l'énergie.",
+          "correct": false,
+          "explanation": "L'anabolisme consomme de l'énergie ; c'est le catabolisme qui en libère."
+        },
+        {
+          "id": "c",
+          "text": "Le catabolisme libère de l'énergie.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "L'anabolisme correspond aux voies de construction.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "text": "Les voies cataboliques et anaboliques sont indépendantes.",
+          "correct": false,
+          "explanation": "Les voies sont reliées entre elles, jamais indépendantes."
+        }
+      ],
+      "explanation": "Catabolisme = dégrade, libère de l'énergie · Anabolisme = construit, en consomme\nLes voies sont reliées entre elles, jamais indépendantes."
+    },
+    {
+      "id": "q32",
+      "type": "multiple",
+      "prompt": "À propos de l'ATP et de son hydrolyse :",
+      "choices": [
+        {
+          "id": "a",
+          "text": "L'énergie de l'ATP est stockée dans les liaisons entre les groupements phosphate.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "L'énergie de l'ATP est stockée principalement dans la liaison entre le ribose et l'adénine.",
+          "correct": false,
+          "explanation": "L'énergie est portée par les liaisons entre les phosphates, pas par la liaison ribose–adénine."
+        },
+        {
+          "id": "c",
+          "text": "L'hydrolyse de l'ATP produit de l'ADP et un phosphate inorganique (Pi).",
+          "correct": true,
+          "explanation": "ATP → ADP + Pi."
+        },
+        {
+          "id": "d",
+          "text": "L'hydrolyse de l'ATP en ADP + Pi a un $\\Delta G$ positif.",
+          "correct": false,
+          "explanation": "Le $\\Delta G$ de l'hydrolyse de l'ATP est négatif."
+        },
+        {
+          "id": "e",
+          "text": "L'hydrolyse de l'ATP en ADP + Pi est une réaction endergonique.",
+          "correct": false,
+          "explanation": "Elle est exergonique, puisque son $\\Delta G$ est négatif."
+        }
+      ],
+      "explanation": "Énergie dans les liaisons entre les phosphates\nHydrolyse ATP → ADP + Pi : ΔG négatif (exergonique)."
+    }
+  ]
+}

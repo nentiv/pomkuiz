@@ -4,13 +4,15 @@ import { join } from "node:path";
 import type { AppConfig } from "../../config/app-config.ts";
 import { AppError, isRetryable, toAppError } from "../../shared/app-error.ts";
 import type { ClaudeClient } from "./claude-client.ts";
-import { EXTRACTION_SCHEMA, type SegmentExtraction } from "./extraction-schema.ts";
-import { parseExtraction, type ImageSize } from "./parse-extraction.ts";
+import type { SegmentExtraction } from "./extraction-schema.ts";
+import type { ImageSize } from "./parse-extraction.ts";
+import type { SegmentTask } from "./segment-tasks.ts";
 import { buildRetryPrompt } from "./build-segment-prompt.ts";
 
 interface SegmentOcrRequest {
   client: ClaudeClient;
   config: AppConfig["ocr"];
+  task: Pick<SegmentTask, "schema" | "parse">;
   image: Uint8Array;
   size: ImageSize;
   prompt: string;
@@ -32,11 +34,11 @@ async function extractSegment(request: SegmentOcrRequest): Promise<SegmentExtrac
       try {
         const raw = await request.client.requestStructured({
           prompt,
-          schema: EXTRACTION_SCHEMA,
+          schema: request.task.schema,
           workspace,
           signal: request.signal,
         });
-        return parseExtraction(raw, request.size);
+        return request.task.parse(raw, request.size);
       } catch (error) {
         const failure = toAppError(error);
         if (!isRetryable(failure) || attempt === config.maxAttempts) throw failure;

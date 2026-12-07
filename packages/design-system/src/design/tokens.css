@@ -12,6 +12,7 @@
   --text-xl: 1.25rem;
   --text-display: clamp(1.75rem, 5vw, 2.5rem);
   --text-numeral: clamp(1.75rem, 4.5vw, 2.25rem);
+  --text-numeral-fit: min(var(--text-numeral), 22cqi);
   --leading-tight: 1.15;
   --leading: 1.55;
   --tracking-label: 0.12em;

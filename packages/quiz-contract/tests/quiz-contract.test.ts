@@ -43,6 +43,7 @@ describe("quiz rules", () => {
   it("slugifies titles", () => {
     expect(slugify("Colle d'UE3 - 21 Septembre 2026")).toBe("colle-d-ue3-21-septembre-2026");
     expect(slugify("  Élément ---  ")).toBe("element");
+    expect(slugify("Fiche par cœur · Ex æquo · Straße")).toBe("fiche-par-coeur-ex-aequo-strasse");
   });
 
   it("checks question rules", () => {

@@ -2,6 +2,24 @@
   "schemaVersion": 1,
   "quizzes": [
     {
+      "id": "2026-12-08-fiche-par-coeur-biochimie",
+      "title": "2026-12-08 Fiche par cœur · Biochimie",
+      "description": "",
+      "questionCount": 32,
+      "date": "2026-12-08",
+      "section": "Fiches de révision",
+      "tags": []
+    },
+    {
+      "id": "2026-12-08-fiche-reflexe-je-vois-je-fais",
+      "title": "2026-12-08 Fiche réflexe · Je vois → je fais",
+      "description": "",
+      "questionCount": 62,
+      "date": "2026-12-08",
+      "section": "Fiches de révision",
+      "tags": []
+    },
+    {
       "id": "2026-09-21-colle-d-ue3",
       "title": "2026-09-21 Colle d'UE3",
       "description": "",

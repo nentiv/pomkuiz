@@ -97,30 +97,37 @@ function createFigurePng(): Uint8Array {
   }
 }
 
-function buildMoodleLikePdf(options: FixtureOptions): Uint8Array {
+function savePdf(size: { pageWidth: number; pageHeight: number }, pages: readonly PageBuilder[]): Uint8Array {
   const document = new mupdf.PDFDocument();
   try {
     const font = document.addSimpleFont(new mupdf.Font("Helvetica"));
     const image = document.addImage(new mupdf.Image(createFigurePng()));
     const resources = document.addObject({ Font: { F1: font }, XObject: { I1: image } });
-    options.pages.forEach((questions, pageIndex) => {
-      const page = createPageBuilder(options.pageHeight);
-      let y = TOP_MARGIN;
-      const isLastPage = pageIndex === options.pages.length - 1;
-      const previousSplit = options.splitLast && pageIndex > 0;
-      questions.forEach((question, index) => {
-        const isLast = index === questions.length - 1;
-        if (previousSplit && index === 0) y = writeQuestion(page, question, y, "tail");
-        else if (options.splitLast && isLast && !isLastPage) y = writeQuestion(page, question, y, "head");
-        else y = writeQuestion(page, question, y, "all");
-      });
+    for (const page of pages) {
       const contents = page.commands.join("\n");
-      document.insertPage(-1, document.addPage([0, 0, options.pageWidth, options.pageHeight], 0, resources, contents));
-    });
+      document.insertPage(-1, document.addPage([0, 0, size.pageWidth, size.pageHeight], 0, resources, contents));
+    }
     return document.saveToBuffer("compress").asUint8Array().slice();
   } finally {
     document.destroy();
   }
+}
+
+function buildMoodleLikePdf(options: FixtureOptions): Uint8Array {
+  const pages = options.pages.map((questions, pageIndex) => {
+    const page = createPageBuilder(options.pageHeight);
+    let y = TOP_MARGIN;
+    const isLastPage = pageIndex === options.pages.length - 1;
+    const previousSplit = options.splitLast && pageIndex > 0;
+    questions.forEach((question, index) => {
+      const isLast = index === questions.length - 1;
+      if (previousSplit && index === 0) y = writeQuestion(page, question, y, "tail");
+      else if (options.splitLast && isLast && !isLastPage) y = writeQuestion(page, question, y, "head");
+      else y = writeQuestion(page, question, y, "all");
+    });
+    return page;
+  });
+  return savePdf(options, pages);
 }
 
 const SAMPLE_QUESTIONS: FixtureQuestion[] = [
@@ -181,4 +188,33 @@ function buildSamplePdf(): Uint8Array {
   });
 }
 
-export { SAMPLE_QUESTIONS, buildSamplePdf };
+interface SheetCard {
+  question: string;
+  answer: string;
+  details: string;
+}
+
+const SHEET_CARDS: readonly SheetCard[] = [
+  { question: "Les 3 acides amines basiques ?", answer: "Lysine, Arginine, Histidine", details: "Charges + a pH 7." },
+  {
+    question: "Glycine ?",
+    answer: "Le plus petit, pas de carbone asymetrique",
+    details: "Neurotransmetteur inhibiteur.",
+  },
+];
+
+function buildRevisionSheetPdf(): Uint8Array {
+  const size = { pageWidth: 595, pageHeight: 842 };
+  const page = createPageBuilder(size.pageHeight);
+  let y = TOP_MARGIN;
+  for (const card of SHEET_CARDS) {
+    for (const line of [card.question, card.answer, card.details]) {
+      page.text(LEFT_LABEL, y, line);
+      y += LINE;
+    }
+    y += QUESTION_GAP;
+  }
+  return savePdf(size, [page]);
+}
+
+export { SAMPLE_QUESTIONS, SHEET_CARDS, buildRevisionSheetPdf, buildSamplePdf };

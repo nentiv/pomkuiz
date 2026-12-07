@@ -9,13 +9,13 @@ import type { ClaudeClient } from "../ocr/claude-client.ts";
 import type { SegmentExtraction } from "../ocr/extraction-schema.ts";
 import type { SegmentResult } from "../ocr/assemble-questions.ts";
 import { parseExtraction } from "../ocr/parse-extraction.ts";
-import { buildSegmentPrompt } from "../ocr/build-segment-prompt.ts";
+import { SEGMENT_TASKS, type SegmentTask } from "../ocr/segment-tasks.ts";
 import { extractSegment } from "../ocr/extract-segment.ts";
 import { loadPlan, prepareImport, previousRows, type ImportPlan } from "../render/prepare-import.ts";
 import type { AssetService } from "../review/asset-service.ts";
 import { buildDraft } from "../review/build-draft.ts";
 import type { DraftStore } from "../review/draft-store.ts";
-import type { ImportStore } from "../upload/import-store.ts";
+import { importKind, type ImportStore } from "../upload/import-store.ts";
 import { CONTRACT_LIMITS } from "@pomkuiz/quiz-contract";
 import {
   ACTIVE_STATUSES,
@@ -73,10 +73,10 @@ function createJobRunner({ config, store, drafts, assets, client }: RunnerDepend
     return { segmentIndex: index, extraction };
   }
 
-  function segmentPrompt(plan: ImportPlan, index: number): string {
+  function segmentPrompt(plan: ImportPlan, index: number, task: SegmentTask): string {
     const segment = plan.segments[index];
     if (!segment) throw new AppError("unexpected");
-    return buildSegmentPrompt({
+    return task.buildPrompt({
       imageFile: config.ocr.imageFileName,
       width: segment.widthPx,
       height: segment.heightPx,
@@ -99,6 +99,7 @@ function createJobRunner({ config, store, drafts, assets, client }: RunnerDepend
         pdf,
         assets,
         config,
+        kind: importKind(record),
         titleCharacters: CONTRACT_LIMITS.titleCharacters,
       });
       await drafts.create(draft, replace);
@@ -117,6 +118,7 @@ function createJobRunner({ config, store, drafts, assets, client }: RunnerDepend
     await session.persist(true);
     try {
       const plan = await prepareImport(store, importId, config, signal);
+      const task = SEGMENT_TASKS[importKind(await store.get(importId))];
       if (state.segments.length !== plan.segments.length)
         state.segments = plan.segments.map((segment) => ({
           index: segment.index,
@@ -141,10 +143,11 @@ function createJobRunner({ config, store, drafts, assets, client }: RunnerDepend
           void session.persist();
           try {
             const image = await readFile(store.paths.segmentImage(importId, segment.index));
-            const prompt = segmentPrompt(plan, segment.index);
+            const prompt = segmentPrompt(plan, segment.index, task);
             const extraction: SegmentExtraction = await extractSegment({
               client,
               config: config.ocr,
+              task,
               image,
               size: { width: segment.widthPx, height: segment.heightPx },
               prompt,

@@ -1,4 +1,5 @@
 import type { FastifyInstance } from "fastify";
+import { DEFAULT_IMPORT_KIND, IMPORT_KINDS, type ImportKind } from "../../config/import-kinds.ts";
 import { AppError } from "../../shared/app-error.ts";
 import { importParams, pageParams, sendPng, type ImportParams } from "../../http/route-helpers.ts";
 import type { Services } from "../../http/create-services.ts";
@@ -27,26 +28,37 @@ async function summarize(services: Services, record: ImportRecord) {
   };
 }
 
+const uploadQuery = {
+  type: "object",
+  additionalProperties: false,
+  properties: { kind: { type: "string", enum: [...IMPORT_KINDS] } },
+} as const;
+
 function registerUploadRoutes(app: FastifyInstance, services: Services): void {
   const { config, store, jobs } = services;
 
-  app.post("/api/imports", async (request, reply) => {
-    const file = await request.file({
-      limits: {
-        fileSize: config.upload.maxPdfBytes,
-        files: config.upload.multipartFiles,
-        fields: config.upload.multipartFields,
-        fieldSize: config.upload.multipartFieldBytes,
-      },
-    });
-    if (!file) throw new AppError("invalidRequest");
-    const bytes = new Uint8Array(await file.toBuffer());
-    const fileName = displayName(file.filename, config.upload.originalNameCharacters);
-    const pageCount = validatePdfUpload({ bytes, mimeType: file.mimetype, fileName }, config.upload);
-    const record = await store.create({ bytes, originalName: fileName, pageCount });
-    void jobs.start(record.id);
-    return reply.code(201).send({ import: await summarize(services, record) });
-  });
+  app.post<{ Querystring: { kind?: ImportKind } }>(
+    "/api/imports",
+    { schema: { querystring: uploadQuery } },
+    async (request, reply) => {
+      const file = await request.file({
+        limits: {
+          fileSize: config.upload.maxPdfBytes,
+          files: config.upload.multipartFiles,
+          fields: config.upload.multipartFields,
+          fieldSize: config.upload.multipartFieldBytes,
+        },
+      });
+      if (!file) throw new AppError("invalidRequest");
+      const bytes = new Uint8Array(await file.toBuffer());
+      const fileName = displayName(file.filename, config.upload.originalNameCharacters);
+      const pageCount = validatePdfUpload({ bytes, mimeType: file.mimetype, fileName }, config.upload);
+      const kind = request.query.kind ?? DEFAULT_IMPORT_KIND;
+      const record = await store.create({ bytes, originalName: fileName, kind, pageCount });
+      void jobs.start(record.id);
+      return reply.code(201).send({ import: await summarize(services, record) });
+    },
+  );
 
   app.get("/api/imports", async () => {
     const records = await store.list();

@@ -2,6 +2,7 @@ import type { QuizIndex } from "@pomkuiz/quiz-contract";
 import type { JobProgress } from "../../../server/features/jobs/job-state.ts";
 import type { AssetRecord } from "../../../server/features/review/asset-service.ts";
 import type { Draft, DraftContent, QuestionStatus } from "../../../server/features/review/draft-types.ts";
+import type { ImportKind } from "../../../server/config/import-kinds.ts";
 import type { ImportRecord } from "../../../server/features/upload/import-store.ts";
 import type { ExportResult } from "../../../server/features/export/quiz-exporter.ts";
 import { UI_CONFIG } from "../ui-config.ts";
@@ -74,7 +75,8 @@ function upload(file: File): RequestInit {
 const api = {
   health: () => request<Health>("/health"),
   imports: () => request<{ imports: ImportSummary[] }>("/imports").then((body) => body.imports),
-  uploadPdf: (file: File) => request<{ import: ImportSummary }>("/imports", upload(file)).then((body) => body.import),
+  uploadPdf: (file: File, kind: ImportKind) =>
+    request<{ import: ImportSummary }>(`/imports?kind=${kind}`, upload(file)).then((body) => body.import),
   removeImport: (id: string) => request<void>(`/imports/${id}`, { method: "DELETE" }),
   resume: (id: string) => request<unknown>(`/imports/${id}/resume`, json("POST", {})),
   pause: (id: string) => request<unknown>(`/imports/${id}/pause`, json("POST", {})),
